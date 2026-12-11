@@ -64,24 +64,14 @@ const closing = 'I want the work I leave behind to inspire work I may never live
           fetchpriority="high"
         />
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/40 md:bg-gradient-to-r md:from-transparent md:via-black/10 md:to-black"></div>
-        <div class="absolute bottom-0 left-0 px-6 pb-8 sm:px-12 sm:pb-16">
-          <div class="overflow-hidden">
-            <p data-intro-up class="mb-3 flex items-center gap-3 text-[10px] tracking-[0.3em] text-gold sm:text-[11px]">
-              <span class="inline-block h-px w-8 bg-gold"></span>About
-            </p>
-          </div>
-          <div class="overflow-hidden">
-            <h1 data-intro-up class="text-2xl leading-tight tracking-[0.16em] sm:text-4xl">Roberto Lee Cortes</h1>
-          </div>
-          <div class="overflow-hidden">
-            <p data-intro-up class="mt-2 text-[10px] tracking-[0.3em] text-white/60 sm:text-[11px]">Cinematographer &middot; Puerto Rico</p>
-          </div>
-        </div>
       </div>
 
       <!-- The story -->
       <article class="relative px-6 pb-24 pt-10 sm:px-12 md:ml-[50%] md:min-h-svh md:px-[6vw] md:pb-32 md:pt-36">
         <div class="mx-auto max-w-[34rem] font-sans normal-case">
+          <div class="overflow-hidden">
+            <h1 data-intro-up class="mb-10 font-display text-2xl uppercase leading-tight tracking-[0.16em] text-white sm:mb-12 sm:text-3xl md:whitespace-nowrap md:text-[clamp(1.4rem,2.1vw,2.1rem)]">Roberto Lee Cortes</h1>
+          </div>
           {bio.map((para, i) =>
             i === 2 ? (
               <>
