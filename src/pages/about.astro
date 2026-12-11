@@ -76,13 +76,14 @@ const closing = 'I want the work I leave behind to inspire work I may never live
             i === 2 ? (
               <>
                 <p data-reveal-up class="mb-7 text-[17px] font-light leading-[1.85] text-white/80 sm:text-lg">My creative philosophy is rooted in finding beauty in imperfection.</p>
-                <blockquote data-quote class="relative my-10 pl-6 font-display uppercase sm:my-14 sm:pl-8">
-                  <span data-quote-rule class="absolute left-0 top-0 h-full w-px origin-top bg-gold/80" aria-hidden="true"></span>
-                  {['A beautiful image captures the eye.', 'A powerful image carries intention, evokes emotion and challenges perspective.'].map((line, k) => (
-                    <p class:list={['text-base leading-relaxed tracking-[0.14em] text-white sm:text-xl', k && 'mt-3']}>
-                      {line.split(' ').map((w) => <><span data-qw class="inline-block">{w}</span>{' '}</>)}
-                    </p>
-                  ))}
+                <blockquote data-quote class="relative my-12 px-5 py-4 font-display uppercase sm:my-16 sm:px-7 sm:py-5">
+                  <!-- Viewfinder brackets that "pull focus" between the two lines -->
+                  <span data-qframe class="qframe" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                    <b data-qlabel class="qlabel">AF &middot; 01</b>
+                  </span>
+                  <p data-qline class="text-base leading-relaxed tracking-[0.14em] text-white sm:text-xl">A beautiful image captures the eye.</p>
+                  <p data-qline class="mt-4 text-base leading-relaxed tracking-[0.14em] text-white sm:text-xl">A powerful image carries intention, evokes emotion and challenges perspective.</p>
                 </blockquote>
                 <p data-reveal-up class="mb-7 text-[17px] font-light leading-[1.85] text-white/80 sm:text-lg">I strive for connection over perfection.</p>
               </>

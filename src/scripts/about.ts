@@ -36,13 +36,45 @@ if (!animate) {
   // Portrait: after the intro, a slow, endless zoom in and back out
   gsap.to('[data-about-img]', { scale: 1.1, duration: 14, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 });
 
-  // Quote: the gold rule draws down, words rise out of a blur, then a gold glow passes through them
-  const words = gsap.utils.toArray<HTMLElement>('[data-qw]');
-  gsap.set('[data-quote-rule]', { scaleY: 0 });
-  gsap.set(words, { opacity: 0, y: 14, filter: 'blur(8px)' });
+  // Quote: a camera "focus pull". Brackets lock onto line one while line two is soft,
+  // then glide to line two as focus racks over, then open out to frame both.
+  const quote = document.querySelector<HTMLElement>('[data-quote]')!;
+  const frame = document.querySelector<HTMLElement>('[data-qframe]')!;
+  const label = document.querySelector<HTMLElement>('[data-qlabel]')!;
+  const [l1, l2] = gsap.utils.toArray<HTMLElement>('[data-qline]');
+  const PAD = 10;
+  const boxOf = (...els: HTMLElement[]) => {
+    const q = quote.getBoundingClientRect();
+    const rs = els.map((e) => e.getBoundingClientRect());
+    const top = Math.min(...rs.map((r) => r.top)) - q.top - PAD;
+    const bottom = Math.max(...rs.map((r) => r.bottom)) - q.top + PAD;
+    const left = Math.min(...rs.map((r) => r.left)) - q.left - PAD;
+    const right = Math.max(...rs.map((r) => r.right)) - q.left + PAD;
+    return { x: left, y: top, width: right - left, height: bottom - top };
+  };
+  const soft = { filter: 'blur(6px)', opacity: 0.25 };
+  const sharp = { filter: 'blur(0px)', opacity: 1 };
+  gsap.set([l1, l2], soft);
+  gsap.set(frame, { ...boxOf(l1, l2), left: 0, top: 0, opacity: 0, scale: 1.15 });
+  let done = false;
   gsap
-    .timeline({ scrollTrigger: { trigger: '[data-quote]', start: 'top 80%', once: true } })
-    .to('[data-quote-rule]', { scaleY: 1, duration: 1.2, ease: 'expo.inOut' })
-    .to(words, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.07, ease: 'expo.out' }, 0.2)
-    .to(words, { color: '#be9240', textShadow: '0 0 18px rgba(190,146,64,0.55)', duration: 0.35, stagger: 0.06, ease: 'power2.out', yoyo: true, repeat: 1 }, '+=0.2');
+    .timeline({ scrollTrigger: { trigger: quote, start: 'top 80%', once: true }, defaults: { ease: 'expo.inOut' } })
+    .set(frame, { ...boxOf(l1) })
+    .to(frame, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' })
+    .to(l1, { ...sharp, duration: 0.7, ease: 'power2.out' }, '<0.1')
+    .to(l2, { filter: 'blur(4px)', opacity: 0.4, duration: 0.7 }, '<')
+    .to({}, { duration: 0.9 })
+    // rack focus to line two
+    .call(() => { label.innerHTML = 'AF &middot; 02'; })
+    .to(frame, { ...boxOf(l2), duration: 0.9 })
+    .to(l1, { filter: 'blur(3px)', opacity: 0.45, duration: 0.8, ease: 'power2.inOut' }, '<')
+    .to(l2, { ...sharp, duration: 0.8, ease: 'power2.inOut' }, '<0.1')
+    .to({}, { duration: 1.1 })
+    // open out: everything in focus
+    .call(() => { label.innerHTML = 'AF &middot; ALL'; })
+    .to(frame, { ...boxOf(l1, l2), duration: 1 })
+    .to(l1, { ...sharp, duration: 0.8, ease: 'power2.out' }, '<0.2')
+    .call(() => { done = true; });
+  // keep the final frame fitted if the window is resized
+  window.addEventListener('resize', () => { if (done) gsap.set(frame, boxOf(l1, l2)); });
 }
