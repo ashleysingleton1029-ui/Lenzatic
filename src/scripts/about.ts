@@ -33,10 +33,16 @@ if (!animate) {
     );
   });
 
-  // A slow push-in on the portrait as you read
-  gsap.to('[data-about-img]', {
-    scale: 1.08,
-    ease: 'none',
-    scrollTrigger: { trigger: 'article', start: 'top top', end: 'bottom bottom', scrub: true },
-  });
+  // Portrait: after the intro, a slow, endless zoom in and back out
+  gsap.to('[data-about-img]', { scale: 1.1, duration: 14, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.4 });
+
+  // Quote: the gold rule draws down, words rise out of a blur, then a gold glow passes through them
+  const words = gsap.utils.toArray<HTMLElement>('[data-qw]');
+  gsap.set('[data-quote-rule]', { scaleY: 0 });
+  gsap.set(words, { opacity: 0, y: 14, filter: 'blur(8px)' });
+  gsap
+    .timeline({ scrollTrigger: { trigger: '[data-quote]', start: 'top 80%', once: true } })
+    .to('[data-quote-rule]', { scaleY: 1, duration: 1.2, ease: 'expo.inOut' })
+    .to(words, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.07, ease: 'expo.out' }, 0.2)
+    .to(words, { color: '#be9240', textShadow: '0 0 18px rgba(190,146,64,0.55)', duration: 0.35, stagger: 0.06, ease: 'power2.out', yoyo: true, repeat: 1 }, '+=0.2');
 }
