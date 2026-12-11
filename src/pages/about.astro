@@ -68,14 +68,14 @@ const closing = 'I want the work I leave behind to inspire work I may never live
 
       <!-- The story -->
       <article class="relative px-6 pb-24 pt-10 sm:px-12 md:ml-[50%] md:min-h-svh md:px-[6vw] md:pb-32 md:pt-36">
-        <div class="mx-auto max-w-[34rem] font-sans normal-case">
+        <div class="mx-auto max-w-[34rem] font-display normal-case">
           <div class="overflow-hidden">
             <h1 data-intro-up class="mb-10 font-display text-2xl uppercase leading-tight tracking-[0.16em] text-white sm:mb-12 sm:text-3xl md:whitespace-nowrap md:text-[clamp(1.4rem,2.1vw,2.1rem)]">Roberto Lee Cortes</h1>
           </div>
           {bio.map((para, i) =>
             i === 2 ? (
               <>
-                <p data-reveal-up class="mb-7 text-[17px] font-light leading-[1.85] text-white/80 sm:text-lg">My creative philosophy is rooted in finding beauty in imperfection.</p>
+                <p data-reveal-up class="mb-7 text-[16px] leading-[1.9] tracking-[0.03em] text-white/80 sm:text-[17px]">My creative philosophy is rooted in finding beauty in imperfection.</p>
                 <blockquote data-quote class="relative my-12 px-5 py-4 font-display uppercase sm:my-16 sm:px-7 sm:py-5">
                   <!-- Viewfinder brackets that "pull focus" between the two lines -->
                   <span data-qframe class="qframe" aria-hidden="true">
@@ -85,10 +85,10 @@ const closing = 'I want the work I leave behind to inspire work I may never live
                   <p data-qline class="text-base leading-relaxed tracking-[0.14em] text-white sm:text-xl">A beautiful image captures the eye.</p>
                   <p data-qline class="mt-4 text-base leading-relaxed tracking-[0.14em] text-white sm:text-xl">A powerful image carries intention, evokes emotion and challenges perspective.</p>
                 </blockquote>
-                <p data-reveal-up class="mb-7 text-[17px] font-light leading-[1.85] text-white/80 sm:text-lg">I strive for connection over perfection.</p>
+                <p data-reveal-up class="mb-7 text-[16px] leading-[1.9] tracking-[0.03em] text-white/80 sm:text-[17px]">I strive for connection over perfection.</p>
               </>
             ) : (
-              <p data-reveal-up class:list={['mb-7 text-[17px] font-light leading-[1.85] text-white/80 sm:text-lg', i === 0 && 'about-dropcap']}>{para}</p>
+              <p data-reveal-up class:list={['mb-7 text-[16px] leading-[1.9] tracking-[0.03em] text-white/80 sm:text-[17px]', i === 0 && 'about-dropcap']}>{para}</p>
             ),
           )}
 
