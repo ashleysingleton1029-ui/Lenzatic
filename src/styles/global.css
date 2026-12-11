@@ -451,6 +451,17 @@ header:has(.link-draw:hover, .link-draw:focus-visible) {
   .orig-line { white-space: normal; }
 }
 
+/* ---------- About page ---------- */
+.js [data-reveal-up] { opacity: 0; }
+.about-dropcap::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  line-height: 0.85;
+  color: var(--color-gold);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grain,
   .rec-dot {

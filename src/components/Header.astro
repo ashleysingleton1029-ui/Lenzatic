@@ -1,7 +1,7 @@
 ---
-// Top bar shared by every page: REC timecode, logo (links home), View work, Get in touch.
+// Top bar shared by every page: REC timecode, logo (links home), View work, About, Get in touch.
 interface Props {
-  current?: 'home' | 'work';
+  current?: 'home' | 'work' | 'about';
   fixed?: boolean;
 }
 const { current = 'home', fixed = false } = Astro.props;
@@ -36,10 +36,10 @@ const email = 'lenzatic@gmail.com';
     class="overflow-hidden sm:absolute sm:left-1/2 sm:top-10 sm:-translate-x-1/2"
     aria-label="Lenzatic — home"
   >
-    <span data-intro-up class="logo-mask block w-[min(32vw,200px)] bg-white"></span>
+    <span data-intro-up class="logo-mask block w-[min(28vw,200px)] bg-white"></span>
   </a>
 
-  <nav class="ml-auto flex items-start gap-5 sm:gap-8" aria-label="Site">
+  <nav class="ml-auto flex items-start gap-3.5 sm:gap-8" aria-label="Site">
     <div class="overflow-hidden">
       <a
         data-intro-up
@@ -47,6 +47,14 @@ const email = 'lenzatic@gmail.com';
         aria-current={current === 'work' ? 'page' : undefined}
         class:list={['link-draw block text-[10px] tracking-[0.25em] sm:text-[11px]', current === 'work' && 'is-current']}
       ><span class="sm:hidden">Work</span><span class="hidden sm:inline">View work</span></a>
+    </div>
+    <div class="overflow-hidden">
+      <a
+        data-intro-up
+        href="/about"
+        aria-current={current === 'about' ? 'page' : undefined}
+        class:list={['link-draw block text-[10px] tracking-[0.25em] sm:text-[11px]', current === 'about' && 'is-current']}
+      >About</a>
     </div>
     <div class="overflow-hidden">
       <a
