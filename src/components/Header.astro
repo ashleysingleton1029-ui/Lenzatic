@@ -6,6 +6,12 @@ interface Props {
 }
 const { current = 'home', fixed = false } = Astro.props;
 const email = 'lenzatic@gmail.com';
+// Nav links. On hover a red dot fades in and the label rolls up (the current page keeps its dot).
+const links = [
+  { key: 'work', href: '/work', label: 'View work', short: 'Work' },
+  { key: 'about', href: '/about', label: 'About' },
+  { key: '', href: `mailto:${email}?subject=Project%20inquiry`, label: 'Get in touch', short: 'Contact' },
+];
 ---
 
 <!-- REC + timecode (tablets up). Kept outside the header so its red dot is never colour-inverted by the header blend. -->
@@ -39,29 +45,17 @@ const email = 'lenzatic@gmail.com';
     <span data-intro-up class="logo-mask block w-[min(28vw,200px)] bg-white"></span>
   </a>
 
-  <nav class="ml-auto flex items-start gap-3.5 sm:gap-8" aria-label="Site">
-    <div class="overflow-hidden">
-      <a
-        data-intro-up
-        href="/work"
-        aria-current={current === 'work' ? 'page' : undefined}
-        class:list={['link-draw block text-[10px] tracking-[0.25em] sm:text-[11px]', current === 'work' && 'is-current']}
-      ><span class="sm:hidden">Work</span><span class="hidden sm:inline">View work</span></a>
-    </div>
-    <div class="overflow-hidden">
-      <a
-        data-intro-up
-        href="/about"
-        aria-current={current === 'about' ? 'page' : undefined}
-        class:list={['link-draw block text-[10px] tracking-[0.25em] sm:text-[11px]', current === 'about' && 'is-current']}
-      >About</a>
-    </div>
-    <div class="overflow-hidden">
-      <a
-        data-intro-up
-        href={`mailto:${email}?subject=Project%20inquiry`}
-        class="link-draw block text-[10px] tracking-[0.25em] sm:text-[11px]"
-      ><span class="sm:hidden">Contact</span><span class="hidden sm:inline">Get in touch</span></a>
-    </div>
+  <nav class="ml-auto flex items-start gap-3 sm:gap-7" aria-label="Site">
+    {links.map((l) => (
+      <div class="overflow-hidden">
+        <a data-intro-up href={l.href} aria-current={l.key && current === l.key ? 'page' : undefined} class="nav-roll text-[10px] tracking-[0.25em] sm:text-[11px]">
+          <span class="nav-roll-dot" aria-hidden="true"></span>
+          <span class="nav-roll-text">
+            <span>{l.short ? <><span class="sm:hidden">{l.short}</span><span class="hidden sm:inline">{l.label}</span></> : l.label}</span>
+            <span aria-hidden="true">{l.short ? <><span class="sm:hidden">{l.short}</span><span class="hidden sm:inline">{l.label}</span></> : l.label}</span>
+          </span>
+        </a>
+      </div>
+    ))}
   </nav>
 </header>

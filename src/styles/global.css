@@ -92,7 +92,7 @@ body {
 }
 /* The header text uses a difference blend; switch it off while the link is
    hovered so the gold shows true instead of being inverted. */
-header:has(.link-draw:hover, .link-draw:focus-visible) {
+header:has(.link-draw:hover, .link-draw:focus-visible, .nav-roll:hover, .nav-roll:focus-visible) {
   mix-blend-mode: normal;
 }
 
@@ -471,6 +471,51 @@ header:has(.link-draw:hover, .link-draw:focus-visible) {
 .qframe i:nth-child(3) { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
 .qframe i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
 .qlabel { position: absolute; right: 0; top: -1.6em; font-weight: 400; font-size: 9px; letter-spacing: 0.3em; color: var(--color-gold); }
+
+/* ---------- Top bar links: dot + rolling label on hover ---------- */
+.nav-roll {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  outline: none;
+}
+.nav-roll-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9a1d15; /* taillight red, as the REC dot */
+  box-shadow: 0 0 5px 1px rgb(109 35 25 / 0.9);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.nav-roll-text {
+  display: flex;
+  flex-direction: column;
+  height: 1.3em;
+  line-height: 1.3em;
+  overflow: hidden;
+}
+.nav-roll-text > span {
+  display: block;
+  white-space: nowrap;
+  transition: transform 0.3s ease;
+}
+.nav-roll:hover .nav-roll-dot,
+.nav-roll:focus-visible .nav-roll-dot,
+.nav-roll[aria-current="page"] .nav-roll-dot {
+  opacity: 1;
+}
+.nav-roll:hover .nav-roll-text > span,
+.nav-roll:focus-visible .nav-roll-text > span {
+  transform: translateY(-100%);
+}
+/* Phones: no hover, and little room, so no dots; the current page is underlined */
+@media (max-width: 639px) {
+  .nav-roll { gap: 0; }
+  .nav-roll-dot { display: none; }
+  .nav-roll[aria-current="page"] { box-shadow: inset 0 -1px 0 currentColor; padding-bottom: 3px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .grain,
